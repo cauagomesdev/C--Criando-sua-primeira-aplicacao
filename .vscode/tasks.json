@@ -121,6 +121,24 @@
     },
 
     {
+      "label": "Seguranca: MedVoll (Web)",
+      "type": "shell",
+      "command": "dotnet run --launch-profile https",
+      "options": { "cwd": "${workspaceFolder}/Seguranca AspNetCore/MedVoll/MedVoll.Web" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "seguranca", "panel": "dedicated" }
+    },
+    {
+      "label": "Seguranca: atualizar banco (ef database update)",
+      "type": "shell",
+      "command": "dotnet ef database update",
+      "options": { "cwd": "${workspaceFolder}/Seguranca AspNetCore/MedVoll/MedVoll.Web" },
+      "problemMatcher": [],
+      "presentation": { "group": "seguranca", "panel": "dedicated" }
+    },
+
+    {
       "label": "Blazor: API",
       "type": "shell",
       "command": "dotnet run --launch-profile https",
