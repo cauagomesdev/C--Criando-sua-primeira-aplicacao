@@ -86,6 +86,39 @@
       "problemMatcher": [],
       "presentation": { "group": "refatoracao", "panel": "dedicated" }
     },
+    {
+      "label": "SOLID: API (Adopet)",
+      "type": "shell",
+      "command": "dotnet run --launch-profile http",
+      "options": { "cwd": "${workspaceFolder}/Refatoracao/Projeto.Adopet.Solid/src/Alura.Adopet.API" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "solid", "panel": "dedicated" }
+    },
+    {
+      "label": "SOLID: Console (Adopet) - help",
+      "type": "shell",
+      "command": "dotnet run --no-launch-profile -- help",
+      "options": { "cwd": "${workspaceFolder}/Refatoracao/Projeto.Adopet.Solid/src/Alura.Adopet.Console" },
+      "problemMatcher": [],
+      "presentation": { "group": "solid", "panel": "dedicated" }
+    },
+    {
+      "label": "SOLID: Testes de unidade",
+      "type": "shell",
+      "command": "dotnet test tests/Alura.Adopet.Testes",
+      "options": { "cwd": "${workspaceFolder}/Refatoracao/Projeto.Adopet.Solid" },
+      "problemMatcher": [],
+      "presentation": { "group": "solid", "panel": "dedicated" }
+    },
+    {
+      "label": "SOLID: Testes de integração (precisa da API no ar)",
+      "type": "shell",
+      "command": "dotnet test tests/Alura.Adopet.TestesIntegracao",
+      "options": { "cwd": "${workspaceFolder}/Refatoracao/Projeto.Adopet.Solid" },
+      "problemMatcher": [],
+      "presentation": { "group": "solid", "panel": "dedicated" }
+    },
 
     {
       "label": "Blazor: API",
