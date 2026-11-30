@@ -1,4 +1,4 @@
 {
   // Solução que o C# Dev Kit carrega. Troque o caminho ao mudar de curso.
-  "dotnet.defaultSolution": "Refatoracao/Projeto.Adopet.Solid/Alura.Adopet.sln"
+  "dotnet.defaultSolution": "Seguranca AspNetCore/MedVoll/MedVoll.sln"
 }
