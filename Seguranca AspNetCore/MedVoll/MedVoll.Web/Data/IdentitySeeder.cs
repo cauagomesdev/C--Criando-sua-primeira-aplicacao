@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 
 namespace MedVoll.Web.Data;
@@ -17,6 +18,33 @@ public class IdentitySeeder
         // Cria os usuários
         await CreateUserAsync(userManager, "alice@smith.com", "Password@123", userRole);
         await CreateUserAsync(userManager, "bob@smith.com", "Password@123", userRole);
+
+        // Verifica e cria o papel "Admin", se necessário
+        const string adminRole = "Admin";
+        if (!await roleManager.RoleExistsAsync(adminRole))
+        {
+            await roleManager.CreateAsync(new IdentityRole(adminRole));
+        }
+
+        IdentityUser? alice = await userManager.FindByEmailAsync("alice@smith.com");
+        // Adiciona os admins
+        await userManager.AddToRoleAsync(alice, adminRole);
+        IList<IdentityUser> admins = await userManager.GetUsersInRoleAsync(adminRole);
+        if (!admins.Any(a => a.Email == alice.Email))
+        {
+            await userManager.AddToRoleAsync(alice, adminRole);
+        }
+
+        IdentityUser? bob = await userManager.FindByEmailAsync("bob@smith.com");
+
+        //Adiciona claims
+        IList<Claim> userClaims = await userManager.GetClaimsAsync(alice);
+        await userManager.RemoveClaimsAsync(alice, userClaims);
+        await userManager.AddClaimAsync(alice, new Claim("FullName", "Alice Smith"));
+        await userManager.AddClaimAsync(alice, new Claim("Role", "Admin"));
+        userClaims = await userManager.GetClaimsAsync(bob);
+        await userManager.RemoveClaimsAsync(bob, userClaims);
+        await userManager.AddClaimAsync(bob, new Claim("FullName", "Bob Smith"));
     }
 
     private static async Task CreateUserAsync(

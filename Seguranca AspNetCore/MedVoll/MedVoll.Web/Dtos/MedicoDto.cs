@@ -1,12 +1,11 @@
-﻿using MedVoll.Web.Models;
+﻿using System.ComponentModel.DataAnnotations;
+using MedVoll.Web.Models;
 
 namespace MedVoll.Web.Dtos;
 
 public class MedicoDto
 {
-    public MedicoDto()
-    {
-    }
+    public MedicoDto() { }
 
     public MedicoDto(Medico medico)
     {
@@ -20,11 +19,25 @@ public class MedicoDto
 
     public long? Id { get; set; }
     public string _method { get; set; }
+
+    [Required(ErrorMessage = "O nome é obrigatório.")]
+    [MinLength(5, ErrorMessage = "Campo deve ter no mínimo 5 caracteres")]
     public string Nome { get; set; }
+
+    [Required(ErrorMessage = "O e-mail é obrigatório.")]
+    [EmailAddress(ErrorMessage = "O e-mail informado não é válido.")]
     public string Email { get; set; }
+
+    [StringLength(6, MinimumLength = 4, ErrorMessage = "Campo deve ter de 4 a 6 dígitos numéricos")]
     public string Crm { get; set; }
+
+    [Required(ErrorMessage = "O telefone é obrigatório.")]
+    [RegularExpression(
+        @"^(?:\d{8}|\d{9}|\d{4}-\d{4}|\d{5}-\d{4}|\(\d{2}\)\s*\d{4}-\d{4}|\(\d{2}\)\s*\d{5}-\d{4}|\(\d{2}\)\s*\d{9})$",
+        ErrorMessage = "Telefone inválido"
+    )]
     public string Telefone { get; set; }
+
+    [Required(ErrorMessage = "A especialidade é obrigatória.")]
     public Especialidade Especialidade { get; set; }
 }
-
-
