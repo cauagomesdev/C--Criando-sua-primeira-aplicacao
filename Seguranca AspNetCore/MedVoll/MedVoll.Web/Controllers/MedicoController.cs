@@ -2,10 +2,13 @@
 using MedVoll.Web.Exceptions;
 using MedVoll.Web.Interfaces;
 using MedVoll.Web.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MedVoll.Web.Controllers;
 
+[Authorize]
 [Route("medicos")]
 public class MedicoController : BaseController
 {
@@ -13,7 +16,8 @@ public class MedicoController : BaseController
     private const string PaginaCadastro = "Formulario";
     private readonly IMedicoService _service;
 
-    public MedicoController(IMedicoService service)
+    public MedicoController(IMedicoService service, SignInManager<IdentityUser> signInManager)
+        : base(signInManager)
     {
         _service = service;
     }
@@ -36,6 +40,7 @@ public class MedicoController : BaseController
         return View(PaginaCadastro, dados);
     }
 
+    [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
     [HttpPost]
     [Route("")]
@@ -45,6 +50,11 @@ public class MedicoController : BaseController
         {
             await _service.ExcluirAsync(dados.Id.Value);
             return Redirect("/medicos");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return View(PaginaCadastro, dados);
         }
 
         try
