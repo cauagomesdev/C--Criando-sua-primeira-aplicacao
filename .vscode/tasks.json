@@ -137,6 +137,23 @@
       "problemMatcher": [],
       "presentation": { "group": "seguranca", "panel": "dedicated" }
     },
+    {
+      "label": "Seguranca 2: WebAPI (Swagger)",
+      "type": "shell",
+      "command": "dotnet run --launch-profile https",
+      "options": { "cwd": "${workspaceFolder}/Seguranca AspNetCore/Parte2/MedVoll.WebAPI" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "seguranca2", "panel": "dedicated" }
+    },
+    {
+      "label": "Seguranca 2: atualizar banco (ef database update)",
+      "type": "shell",
+      "command": "dotnet ef database update",
+      "options": { "cwd": "${workspaceFolder}/Seguranca AspNetCore/Parte2/MedVoll.WebAPI" },
+      "problemMatcher": [],
+      "presentation": { "group": "seguranca2", "panel": "dedicated" }
+    },
 
     {
       "label": "Blazor: API",
