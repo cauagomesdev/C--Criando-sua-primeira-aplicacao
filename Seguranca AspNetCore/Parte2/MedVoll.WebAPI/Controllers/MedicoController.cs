@@ -36,8 +36,7 @@ public class MedicoController : ControllerBase
         return Ok(new { PaginaCadastro, dados });
     }
 
-    [Authorize(Roles = "Admin")]
-    [ValidateAntiForgeryToken()]
+    [Authorize(Policy = "EditorDeMedicos")]
     [HttpPost]
     public async Task<IActionResult> SalvarAsync([FromForm] MedicoDto dados)
     {

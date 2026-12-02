@@ -1,19 +1,18 @@
 ﻿using MedVoll.Web.Models;
+using MedVoll.WebAPI.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace MedVoll.Web.Data;
 
-public class ApplicationDbContext : IdentityDbContext
+public class ApplicationDbContext : IdentityDbContext<VollMedUser>
 {
     public DbSet<Consulta> Consultas { get; set; }
     public DbSet<Medico> Medicos { get; set; }
 
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-        : base(options)
-    {
-    }
+        : base(options) { }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -34,14 +33,13 @@ public class ApplicationDbContext : IdentityDbContext
             entity.HasKey(c => c.Id);
             entity.Property(c => c.Paciente).HasMaxLength(100).IsRequired();
             entity.Property(c => c.Data).IsRequired();
-            entity.HasOne(c => c.Medico)
-                  .WithMany(m => m.Consultas)
-                  .HasForeignKey(c => c.MedicoId)
-                  .OnDelete(DeleteBehavior.Cascade);
+            entity
+                .HasOne(c => c.Medico)
+                .WithMany(m => m.Consultas)
+                .HasForeignKey(c => c.MedicoId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
 
         base.OnModelCreating(modelBuilder);
     }
 }
-
-
