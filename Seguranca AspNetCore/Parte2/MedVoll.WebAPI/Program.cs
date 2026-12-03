@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using System.Text;
 using MedVoll.Web.Data;
 using MedVoll.Web.Interfaces;
@@ -18,12 +19,19 @@ builder.Services.AddControllers();
 var connectionString = builder.Configuration.GetConnectionString("SqliteConnection");
 builder.Services.AddDbContext<ApplicationDbContext>(x => x.UseSqlite(connectionString));
 
+// builder
+//     .Services.AddIdentity<VollMedUser, IdentityRole>(options =>
+//         options.SignIn.RequireConfirmedAccount = true
+//     )
+//     .AddEntityFrameworkStores<ApplicationDbContext>()
+//     .AddDefaultTokenProviders();
+
 builder
-    .Services.AddIdentity<VollMedUser, IdentityRole>(options =>
-        options.SignIn.RequireConfirmedAccount = true
-    )
+    .Services.AddIdentityCore<VollMedUser>(options => options.SignIn.RequireConfirmedAccount = true)
+    .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>()
-    .AddDefaultTokenProviders();
+    .AddDefaultTokenProviders()
+    .AddSignInManager<SignInManager<VollMedUser>>();
 
 ////////////////////// Swagger //////////////////////
 builder.Services.AddEndpointsApiExplorer();
@@ -51,6 +59,7 @@ builder
                 Encoding.UTF8.GetBytes(builder.Configuration["JWTKey:key"]!)
             ),
         };
+        opt.TokenValidationParameters.RoleClaimType = ClaimTypes.Role;
     });
 
 builder.Services.ConfigureSwagger();
@@ -61,12 +70,36 @@ builder.Services.AddAuthorization(auth =>
     auth.AddPolicy("Admin", policy => policy.RequireRole("Admin"));
     auth.AddPolicy("RH", policy => policy.RequireRole("RH"));
     auth.AddPolicy("Atendimento", policy => policy.RequireRole("Atendimento"));
-    auth.AddPolicy("EditorDeMedicos", policy =>
-    {
-        policy.RequireAssertion(handler =>
-            handler.User.IsInRole("Admin") && handler.User.IsInRole("RH")
-        );
-    });
+    auth.AddPolicy(
+        "EditorDeMedicos",
+        policy =>
+        {
+            policy.RequireAssertion(handler =>
+                handler.User.IsInRole("Admin") && handler.User.IsInRole("RH")
+            );
+        }
+    );
+});
+
+// Remover cabeçalho Server
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.AddServerHeader = false;
+});
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(
+        "OrigensEspecificas",
+        policy =>
+        {
+            policy
+                .WithOrigins("https://localhost:7156")
+                .AllowAnyMethod()
+                .AllowAnyHeader()
+                .AllowCredentials();
+        }
+    );
 });
 
 var app = builder.Build();
@@ -78,9 +111,14 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+app.UseHttpsRedirection();
+app.UseHsts(); //HSTS = HTTP Strict Transport Security
+
 app.UseAuthentication();
 
 app.UseAuthorization();
+
+app.UseCors("OrigensEspecificas");
 
 using (var scope = app.Services.CreateScope())
 {
