@@ -1,4 +1,4 @@
 {
   // Solução que o C# Dev Kit carrega. Troque o caminho ao mudar de curso.
-  "dotnet.defaultSolution": "Seguranca AspNetCore/Parte2/MedVoll.sln"
+  "dotnet.defaultSolution": "Seguranca AspNetCore/Parte3/MedVollParte3.sln"
 }
