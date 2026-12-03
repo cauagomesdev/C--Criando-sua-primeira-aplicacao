@@ -147,6 +147,21 @@
       "presentation": { "group": "seguranca2", "panel": "dedicated" }
     },
     {
+      "label": "Seguranca 2: ClienteMVC",
+      "type": "shell",
+      "command": "dotnet run --launch-profile https",
+      "options": { "cwd": "${workspaceFolder}/Seguranca AspNetCore/Parte2/ClienteMVC" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "seguranca2", "panel": "dedicated" }
+    },
+    {
+      "label": "Seguranca 2: WebAPI + ClienteMVC",
+      "dependsOn": ["Seguranca 2: WebAPI (Swagger)", "Seguranca 2: ClienteMVC"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
       "label": "Seguranca 2: atualizar banco (ef database update)",
       "type": "shell",
       "command": "dotnet ef database update",

@@ -56,7 +56,11 @@ public class AuthController : ControllerBase
             new
             {
                 Mensagem = "Usuário registrado com sucesso!",
-                Token = await tokenJWTService.GerarTokenDeUsuarioAsync(usuarioDto, usuario, userManager),
+                Token = await tokenJWTService.GerarTokenDeUsuarioAsync(
+                    usuarioDto,
+                    usuario,
+                    userManager
+                ),
             }
         );
     }
@@ -70,10 +74,9 @@ public class AuthController : ControllerBase
             return BadRequest("Falha no login do usuário.");
         }
 
-        var result = await signInManager.PasswordSignInAsync(
+        var result = await signInManager.CheckPasswordSignInAsync(
             usuario,
-            usuarioDto.Senha,
-            isPersistent: false,
+            usuarioDto.Senha!,
             lockoutOnFailure: false
         );
         if (!result.Succeeded)
