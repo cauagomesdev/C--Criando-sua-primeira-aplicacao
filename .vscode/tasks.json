@@ -171,6 +171,56 @@
     },
 
     {
+      "label": "Seguranca 3: Identity (IdentityServer)",
+      "type": "shell",
+      "command": "dotnet run --launch-profile SelfHost",
+      "options": { "cwd": "${workspaceFolder}/Seguranca AspNetCore/Parte3/MedVoll.Identity" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "seguranca3", "panel": "dedicated" }
+    },
+    {
+      "label": "Seguranca 3: WebAPI (Swagger)",
+      "type": "shell",
+      "command": "dotnet run --launch-profile https",
+      "options": { "cwd": "${workspaceFolder}/Seguranca AspNetCore/Parte3/MedVoll.WebAPI" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "seguranca3", "panel": "dedicated" }
+    },
+    {
+      "label": "Seguranca 3: Web (MVC)",
+      "type": "shell",
+      "command": "dotnet run --launch-profile WebClient",
+      "options": { "cwd": "${workspaceFolder}/Seguranca AspNetCore/Parte3/MedVoll.Web" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "seguranca3", "panel": "dedicated" }
+    },
+    {
+      "label": "Seguranca 3: Identity + WebAPI + Web",
+      "dependsOn": ["Seguranca 3: Identity (IdentityServer)", "Seguranca 3: WebAPI (Swagger)", "Seguranca 3: Web (MVC)"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "Seguranca 3: atualizar banco da WebAPI (ef database update)",
+      "type": "shell",
+      "command": "dotnet ef database update",
+      "options": { "cwd": "${workspaceFolder}/Seguranca AspNetCore/Parte3/MedVoll.WebAPI" },
+      "problemMatcher": [],
+      "presentation": { "group": "seguranca3", "panel": "dedicated" }
+    },
+    {
+      "label": "Seguranca 3: criar banco + usuários do Identity (/seed)",
+      "type": "shell",
+      "command": "dotnet run --no-launch-profile -- /seed",
+      "options": { "cwd": "${workspaceFolder}/Seguranca AspNetCore/Parte3/MedVoll.Identity" },
+      "problemMatcher": [],
+      "presentation": { "group": "seguranca3", "panel": "dedicated" }
+    },
+
+    {
       "label": "Blazor: API",
       "type": "shell",
       "command": "dotnet run --launch-profile https",
