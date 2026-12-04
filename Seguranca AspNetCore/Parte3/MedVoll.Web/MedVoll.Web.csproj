@@ -33,6 +33,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="10.11.1" />
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.2" />
     <!-- Corrige vulnerabilidade da 9.0.11 (puxada pelo EF SqlServer e pelo CodeGeneration) -->
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.14" />
