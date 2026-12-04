@@ -1,9 +1,11 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Net.Http;
+using System.Threading.RateLimiting;
 using MedVoll.Web.Filters;
 using MedVoll.Web.Interfaces;
 using MedVoll.Web.Services;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Polly;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,14 +26,58 @@ builder.Services.AddTransient<IMedVollApiService, MedVollApiService>();
 var httpClientName = builder.Configuration["MedVoll.WebApi.Name"];
 var httpClientUrl = builder.Configuration["MedVoll.WebApi.Url"];
 
-// Configura o endereço-base do cliente nomeado
-builder.Services.AddHttpClient(
-    httpClientName,
-    client =>
+builder
+    .Services.AddHttpClient(
+        httpClientName,
+        client =>
+        {
+            client.BaseAddress = new Uri(httpClientUrl);
+        }
+    )
+    .SetHandlerLifetime(TimeSpan.FromMinutes(5)) // Recria o handler a cada 5 minutos
+    .AddStandardResilienceHandler(options => // Configura o handler de resiliência padrão
     {
-        client.BaseAddress = new Uri(httpClientUrl);
-    }
-);
+        options.Retry.MaxRetryAttempts = 10;
+        options.Retry.OnRetry = args =>
+        {
+            var exception = args.Outcome.Exception;
+            Console.WriteLine(
+                $"Falha na chamada à API! Tentando novamente em 5 segundos. Msg: {exception?.Message}"
+            );
+            return default;
+        };
+        options.Retry.Delay = TimeSpan.FromSeconds(5); // Intervalo entre tentativas
+        options.Retry.BackoffType = DelayBackoffType.Constant; // Sempre 5s (o padrão é exponencial: 5s, 10s, 20s...)
+        options.Retry.UseJitter = false; // Sem variação aleatória no intervalo
+
+        // O padrão é 30s no total, o que cortaria as tentativas antes da 10ª
+        options.TotalRequestTimeout.Timeout = TimeSpan.FromMinutes(3);
+    });
+
+builder.Services.AddRateLimiter(options =>
+{
+    options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: context.User?.Identity?.Name
+                ?? context.Connection.RemoteIpAddress?.ToString(),
+            factory: partition => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 5, // até 5 requisições
+                Window = TimeSpan.FromSeconds(10), // por intervalo de 10 segundos
+                QueueProcessingOrder = QueueProcessingOrder.OldestFirst,
+                QueueLimit = 0, // sem fila de espera
+            }
+        )
+    );
+
+    options.OnRejected = async (context, cancellationToken) =>
+    {
+        await context.HttpContext.Response.WriteAsync(
+            "Limite de taxa excedido. Por favor tente novamente mais tarde.",
+            cancellationToken
+        );
+    };
+});
 
 JwtSecurityTokenHandler.DefaultInboundClaimTypeMap.Clear();
 
@@ -93,6 +139,10 @@ app.UseRouting();
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+// Depois dos arquivos estáticos (CSS/JS não contam no limite)
+// e da autenticação (permite limitar por usuário logado, não só por IP)
+app.UseRateLimiter();
 
 app.MapControllerRoute(name: "default", pattern: "{controller=Home}/{action=Index}/{id?}");
 
