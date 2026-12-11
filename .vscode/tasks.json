@@ -221,6 +221,24 @@
     },
 
     {
+      "label": "Clean Architecture: ContainRs (WebApp)",
+      "type": "shell",
+      "command": "dotnet run --launch-profile https",
+      "options": { "cwd": "${workspaceFolder}/Clean Architecture/ContainRs/ContainRs.WebApp" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "cleanarch", "panel": "dedicated" }
+    },
+    {
+      "label": "Clean Architecture: criar/atualizar banco (ef database update)",
+      "type": "shell",
+      "command": "dotnet ef database update",
+      "options": { "cwd": "${workspaceFolder}/Clean Architecture/ContainRs/ContainRs.WebApp" },
+      "problemMatcher": [],
+      "presentation": { "group": "cleanarch", "panel": "dedicated" }
+    },
+
+    {
       "label": "Blazor: API",
       "type": "shell",
       "command": "dotnet run --launch-profile https",
