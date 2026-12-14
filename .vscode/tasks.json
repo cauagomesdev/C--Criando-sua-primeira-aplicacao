@@ -224,7 +224,7 @@
       "label": "Clean Architecture: ContainRs (WebApp)",
       "type": "shell",
       "command": "dotnet run --launch-profile https",
-      "options": { "cwd": "${workspaceFolder}/Clean Architecture/ContainRs/ContainRs.WebApp" },
+      "options": { "cwd": "${workspaceFolder}/Arquitetura .NET/ContainRs/ContainRs.WebApp" },
       "isBackground": true,
       "problemMatcher": [],
       "presentation": { "group": "cleanarch", "panel": "dedicated" }
@@ -233,9 +233,27 @@
       "label": "Clean Architecture: criar/atualizar banco (ef database update)",
       "type": "shell",
       "command": "dotnet ef database update",
-      "options": { "cwd": "${workspaceFolder}/Clean Architecture/ContainRs/ContainRs.WebApp" },
+      "options": { "cwd": "${workspaceFolder}/Arquitetura .NET/ContainRs/ContainRs.WebApp" },
       "problemMatcher": [],
       "presentation": { "group": "cleanarch", "panel": "dedicated" }
+    },
+
+    {
+      "label": "DDD: ContainRs.Api",
+      "type": "shell",
+      "command": "dotnet run --launch-profile https",
+      "options": { "cwd": "${workspaceFolder}/Arquitetura .NET/ContainRs.DDD/src/Apps/ContainRs.Api" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "ddd", "panel": "dedicated" }
+    },
+    {
+      "label": "DDD: criar/atualizar banco (Identity + AppDbContext)",
+      "type": "shell",
+      "command": "dotnet ef database update --context IdentityDbContext; dotnet ef database update --context AppDbContext",
+      "options": { "cwd": "${workspaceFolder}/Arquitetura .NET/ContainRs.DDD/src/Apps/ContainRs.Api" },
+      "problemMatcher": [],
+      "presentation": { "group": "ddd", "panel": "dedicated" }
     },
 
     {

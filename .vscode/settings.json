@@ -1,4 +1,4 @@
 {
   // Solução que o C# Dev Kit carrega. Troque o caminho ao mudar de curso.
-  "dotnet.defaultSolution": "Clean Architecture/ContainRs/ContainRs.sln"
+  "dotnet.defaultSolution": "Arquitetura .NET/ContainRs.DDD/ContainRs.sln"
 }
