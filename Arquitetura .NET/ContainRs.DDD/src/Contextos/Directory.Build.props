@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <!-- Outras propriedades globais podem ser definidas aqui -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.AspNetCore.Builder" />
+    <Using Include="Microsoft.AspNetCore.Http" />
+    <Using Include="Microsoft.AspNetCore.Routing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <!-- No curso é 8.0.11; aqui fica na linha 10, igual ao resto do projeto -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+  </ItemGroup>
+</Project>
