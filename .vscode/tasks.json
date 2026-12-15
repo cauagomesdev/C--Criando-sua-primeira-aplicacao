@@ -257,6 +257,24 @@
     },
 
     {
+      "label": "DDD2: ContainRs.Api",
+      "type": "shell",
+      "command": "dotnet run --launch-profile https",
+      "options": { "cwd": "${workspaceFolder}/Arquitetura .NET/ContainRs.DDD2/src/Apps/ContainRs.Api" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "ddd2", "panel": "dedicated" }
+    },
+    {
+      "label": "DDD2: criar/atualizar banco (Identity + AppDbContext)",
+      "type": "shell",
+      "command": "dotnet ef database update --context IdentityDbContext; dotnet ef database update --context AppDbContext",
+      "options": { "cwd": "${workspaceFolder}/Arquitetura .NET/ContainRs.DDD2/src/Apps/ContainRs.Api" },
+      "problemMatcher": [],
+      "presentation": { "group": "ddd2", "panel": "dedicated" }
+    },
+
+    {
       "label": "Blazor: API",
       "type": "shell",
       "command": "dotnet run --launch-profile https",
