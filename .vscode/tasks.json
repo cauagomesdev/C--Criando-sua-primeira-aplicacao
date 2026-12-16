@@ -275,6 +275,34 @@
     },
 
     {
+      // Desde a aula 1 a connection string usa "Server=sqlserver", então a API roda pelo docker compose
+      // (2 instâncias + SQL Server + Redis, desde a aula 2). Para o SQL do compose usar a porta 11433, o contêiner avulso é parado antes.
+      "label": "Arquitetura 3: docker compose up (API x2 + SQL Server + Redis)",
+      "type": "shell",
+      "command": "docker stop sqlserver-jornadamilhas; docker compose up -d --build; docker compose ps",
+      "options": { "cwd": "${workspaceFolder}/Arquitetura .NET/JornadaMilhas" },
+      "problemMatcher": [],
+      "presentation": { "group": "jornadamilhas", "panel": "dedicated" }
+    },
+    {
+      "label": "Arquitetura 3: docker compose logs (APIs)",
+      "type": "shell",
+      "command": "docker compose logs -f jornadamilhas.api1 jornadamilhas.api2",
+      "options": { "cwd": "${workspaceFolder}/Arquitetura .NET/JornadaMilhas" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "jornadamilhas", "panel": "dedicated" }
+    },
+    {
+      "label": "Arquitetura 3: docker compose down",
+      "type": "shell",
+      "command": "docker compose down",
+      "options": { "cwd": "${workspaceFolder}/Arquitetura .NET/JornadaMilhas" },
+      "problemMatcher": [],
+      "presentation": { "group": "jornadamilhas", "panel": "dedicated" }
+    },
+
+    {
       "label": "Blazor: API",
       "type": "shell",
       "command": "dotnet run --launch-profile https",
