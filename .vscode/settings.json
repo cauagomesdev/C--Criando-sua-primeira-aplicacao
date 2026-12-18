@@ -1,4 +1,4 @@
 {
   // Solução que o C# Dev Kit carrega. Troque o caminho ao mudar de curso.
-  "dotnet.defaultSolution": "Arquitetura .NET/JornadaMilhas/JornadaMilhas-API.sln"
+  "dotnet.defaultSolution": "Arquitetura .NET/VollMed-Microservices/VollMed-Microservices.sln"
 }

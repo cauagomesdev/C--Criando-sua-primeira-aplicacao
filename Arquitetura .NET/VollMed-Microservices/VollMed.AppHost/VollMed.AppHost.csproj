@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Sdk Name="Aspire.AppHost.Sdk" Version="13.6.5" />
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>75ecc2da-ea38-4da0-b70e-6ccaee62edd1</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Fixado em 10.0.16: a versão transitiva tem vulnerabilidade alta (GHSA-jhxf-6qff-p2jg, NU1903) -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="13.6.5" />
+    <PackageReference Include="Aspire.Hosting.Keycloak" Version="13.6.5-preview.1.26559.7" />
+    <PackageReference Include="Aspire.Hosting.Kubernetes" Version="13.6.5-preview.1.26559.7" />
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="13.6.5" />
+    <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="13.6.5" />
+    <PackageReference Include="Aspire.Hosting.SqlServer" Version="13.6.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VollMed.Consultas\VollMed.Consultas.csproj" />
+    <ProjectReference Include="..\VollMed.Gateway\VollMed.Gateway.csproj" />
+    <ProjectReference Include="..\VollMed.Medicos\VollMed.Medicos.csproj" />
+    <ProjectReference Include="..\VollMed.Pacientes\VollMed.Pacientes.csproj" />
+  </ItemGroup>
+
+</Project>
