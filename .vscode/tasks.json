@@ -303,6 +303,25 @@
     },
 
     {
+      "label": "Arquiteturas Modernas: Aspire AppHost (sobe tudo)",
+      "type": "shell",
+      "command": "dotnet run --launch-profile https",
+      "options": { "cwd": "${workspaceFolder}/Arquitetura .NET/VollMed-Microservices/VollMed.AppHost" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "vollmed", "panel": "dedicated" }
+    },
+    {
+      "label": "Arquiteturas Modernas: VollMed.Web",
+      "type": "shell",
+      "command": "dotnet run --launch-profile MedVoll.Web",
+      "options": { "cwd": "${workspaceFolder}/Arquitetura .NET/VollMed-Microservices/VollMed.Web" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "vollmed", "panel": "dedicated" }
+    },
+
+    {
       "label": "Blazor: API",
       "type": "shell",
       "command": "dotnet run --launch-profile https",
